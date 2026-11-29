@@ -14,6 +14,8 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .modal {
@@ -21,12 +23,12 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
+  overflow: hidden;
 }
 
 .popupContent {
   display: flex;
   flex-direction: row-reverse;
-  /* justify-content: flex-end; */
   gap: 1rem;
   width: 100%;
   min-width: 100%;
@@ -125,18 +127,21 @@
   opacity: 0.65;
 }
 
-.closeButton {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: inherit;
-  font-size: 1.8rem;
-  cursor: pointer;
+.close {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  flex-shrink: 0;
+  margin-bottom: -36px;
+  pointer-events: none;
+}
+
+.close button {
+  pointer-events: auto;
 }
 
 .closeButton:hover {
@@ -155,6 +160,7 @@
   aspect-ratio: 1;
   border-radius: 8px;
   background: var(--placeholder-background, #292929);
+  flex-shrink: 0;
 }
 
 .modalArtwork {
@@ -180,10 +186,6 @@
 }
 
 .tracklistSection {
-  margin-top: 28px;
-}
-
-.tracklistSection {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -191,7 +193,6 @@
   margin-top: 28px;
 }
 
-/* Tracklist heading */
 .tracklistSection h3 {
   flex-shrink: 0;
 }
@@ -288,38 +289,48 @@
   width: auto;
   display: flex;
   flex-direction: row-reverse;
-  align-items: right;
+  align-items: center;
 }
 
 .shortReleaseDate {
   display: none;
 }
 
+/* Mobile */
 @media (max-width: 32rem) {
-  .close {
-    width: 100%;
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: right;
-  }
-
   .modalUI {
     padding: 1%;
     border-radius: 8px;
     width: 90vw;
     height: 90vh;
     max-width: 128rem;
-    z-index: 1000;
     display: flex;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .modal {
+    flex: none;
+    max-height: none;
+    min-height: auto;
+    overflow: visible;
+    padding: 1%;
   }
 
   .popupContent {
     display: flex;
     flex-direction: column;
-    align-items: right;
+    align-items: flex-end;
     gap: 2%;
     width: 100%;
     min-width: 100%;
+  }
+
+  .close {
+    width: 100%;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
   }
 
   .modalHeader {
@@ -330,14 +341,9 @@
     width: 100%;
   }
 
-  .modal {
-    max-height: 100vh;
-    padding: 1%;
-  }
-
   .modalArtworkContainer {
     width: 60%;
-    height: 100%;
+    height: auto;
     aspect-ratio: 1;
   }
 
@@ -352,5 +358,16 @@
 
   .shortReleaseDate {
     display: inline;
+  }
+
+  .tracklistSection {
+    flex: none;
+    min-height: auto;
+  }
+
+  .tracklist {
+    flex: none;
+    min-height: auto;
+    overflow: visible;
   }
 }

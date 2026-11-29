@@ -72,13 +72,16 @@ const AlbumInfo = ({
                 aria-labelledby="album-modal-title"
                 onClick={(event) => event.stopPropagation()}
             >
+                {/* Sticky Close Button */}
+                <div className={AlbumInfoCSS.close}>
+                    <CloseButton
+                        theme={actualResolvedTheme || ""}
+                        closeModal={closeAlbum}
+                    />
+                </div>
+
+                {/* Album Header */}
                 <div className={AlbumInfoCSS.popupContent}>
-                    <div className={AlbumInfoCSS.close}>
-                        <CloseButton
-                            theme={actualResolvedTheme || ""}
-                            closeModal={closeAlbum}
-                        />
-                    </div>
                     <div className={AlbumInfoCSS.modalHeader}>
                         <div className={AlbumInfoCSS.modalArtworkContainer}>
                             {selectedAlbum.image_url ? (
@@ -103,6 +106,7 @@ const AlbumInfo = ({
                                 {getArtistNames(selectedAlbum.artists) ||
                                     "Unknown artist"}
                             </p>
+
                             <p className={AlbumInfoCSS.releaseDate}>
                                 <span className={AlbumInfoCSS.fullReleaseDate}>
                                     {selectedAlbum.release_date?.toString()} |🎵{" "}
@@ -122,6 +126,7 @@ const AlbumInfo = ({
                     </div>
                 </div>
 
+                {/* Version Selector */}
                 {selectedAlbum.versions.length > 1 ||
                 selectedAlbum.versions.some((version) =>
                     version.name?.trim()
@@ -146,6 +151,7 @@ const AlbumInfo = ({
                     </div>
                 ) : null}
 
+                {/* Tracklist */}
                 {selectedVersion && (
                     <div className={AlbumInfoCSS.tracklistSection}>
                         <h3>Tracklist</h3>
