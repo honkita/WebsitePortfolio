@@ -46,6 +46,7 @@ interface VersionRow {
   bin_id: string;
   sort_order: number;
   colour: string;
+  format: string;
 }
 
 interface BinTrackRow {
@@ -192,7 +193,7 @@ export const getPhysicalCDs = async () => {
 
     supabase
       .from("versions")
-      .select("id, album_id, name, colour, bin_id, sort_order")
+      .select("id, album_id, name, colour, bin_id, sort_order, format")
       .order("sort_order"),
 
     supabase
@@ -351,6 +352,7 @@ export const getPhysicalCDs = async () => {
       colour: version.colour,
       sort_order: version.sort_order,
       tracks: tracksByBin.get(version.bin_id) ?? [],
+      format: version.format,
     };
 
     const existing = versionsByAlbum.get(version.album_id) ?? [];

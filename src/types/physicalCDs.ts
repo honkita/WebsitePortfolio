@@ -24,6 +24,7 @@ export interface CDVersion {
   sort_order: number;
   tracks: CDTrack[];
   colour: string;
+  format: string;
 }
 
 export interface CDAlbum {

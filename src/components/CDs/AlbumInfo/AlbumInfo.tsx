@@ -178,7 +178,7 @@ const AlbumInfo = ({
                                                             AlbumInfoCSS.discHeading
                                                         }
                                                     >
-                                                        {selectedVersion.name
+                                                        {selectedVersion.format
                                                             ?.trim()
                                                             .toUpperCase() ===
                                                         "LP"
