@@ -13,6 +13,17 @@
   object-fit: cover;
 }
 
+.artworkContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.artwork {
+  object-fit: cover;
+}
+
 .artworkPlaceholder {
   display: flex;
   width: 100%;
